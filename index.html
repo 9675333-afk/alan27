@@ -1,0 +1,162 @@
+---
+layout: null
+---
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alan cumple 27 · Elige su próxima aventura</title>
+<meta name="description" content="11 historias de anime. Elige un deseo, descubre el final y mándaselo a Alan.">
+<meta property="og:title" content="Alan cumple 27 · Elige su próxima aventura">
+<meta property="og:description" content="11 historias de anime. Elige un deseo, descubre el final y mándaselo a Alan.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_VE">
+<meta property="og:url" content="{{ '/' | absolute_url }}">
+<meta property="og:image" content="{{ '/alan27.jpg' | absolute_url }}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="628">
+<meta property="og:image:alt" content="Alan entre la nieve de San Petersburgo y el sol de la isla de Coche">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ '/alan27.jpg' | absolute_url }}">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#29203b;display:grid;place-items:center;min-height:100dvh}main{position:relative;width:min(100vw,56.25dvh,530px)}canvas{display:block;width:100%}button{position:absolute;background:transparent;border:none;cursor:pointer;left:8%;width:84%;height:8%;border-radius:40px}button:active,button:hover{background:#fff3}#lang{top:4%;left:72%;width:20%;height:6%}
+</style></head><body><main><canvas width=1080 height=1920></canvas><button id=lang></button><button style="top:63%"></button><button style="top:72%"></button><button style="top:81%"></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button><button></button><a hidden download style="position:absolute;bottom:4%;width:100%;text-align:center;color:#291939;font:bold 1em Arial" id="dl"></a><video hidden playsinline controls  preload="none" style="position:absolute;inset:0;width:100%;height:100%;background:black"></video><button aria-label="Cerrar" id="close" hidden style="top:3%;left:82%;width:13%;background:white;font-size:22px">×</button><button hidden id="again" style="width:58%;height:6%;top:48%;left:21%;color:white;background:#291939;border:2px solid white;font:bold 15px Arial">▶ Repetir</button></main>
+<script>
+let recipient=''
+async function statusLink(){
+ const token=location.hash.slice(1)
+ if(!/^[a-f0-9]{32}$/.test(token))return
+ const bytes=Uint8Array.from(token.match(/../g),v=>parseInt(v,16))
+ const sum=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))
+ if(Array.from(sum,x=>x.toString(16).padStart(2,'0')).join('')==='164620c1dbe118347ff81d4df1d3c54f1ba19dde4c7a4acd69c9a2530f78f6ee') recipient=[45,185,170,30,13,15,182,201,137,24,64,130].map((v,i)=>String.fromCharCode(v^bytes[i])).join('')
+}
+const ready=statusLink().catch(()=>{})
+let c=document.querySelector('canvas'),g=c.getContext('2d'),buttons=[...document.querySelectorAll("main>button:not(#close):not(#again)")],ru=false,k=-1,start=0,story=false,ink='#291939',milk='#fff6dc',pink='#ff91c2',mint='#82e8c0',yellow='#b7edff',sin=Math.sin,cos=Math.cos
+g.scale(3,3);g.lineWidth=3;g.lineJoin=g.lineCap='round'
+function box(x,y,w,h,r,f,b=true){g.beginPath();g.roundRect(x,y,w,h,r);paint(f,b)}
+function paint(f,b=true){g.fillStyle=f;g.strokeStyle=ink;if(f)g.fill();if(b)g.stroke()}
+function oval(x,y,w,h,f,b=true){g.beginPath();g.ellipse(x,y,w,h,0,0,7);paint(f,b)}
+function path(d,f){let a=new Path2D(d);g.strokeStyle=ink;if(f){g.fillStyle=f;g.fill(a)}g.stroke(a)}
+function txt(s,x,y,z,f=ink,w=328){if(['❄','❄️','💶','💸','💘','❤️'].includes(s)){
+g.save();g.translate(x,y);g.scale(z/30,z/30);g.lineWidth=2
+if(s.includes('❄')){for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.beginPath();g.moveTo(0,0);g.lineTo(0,14);g.moveTo(-4,7);g.lineTo(0,10);g.lineTo(4,7);g.strokeStyle=f===ink?'#1978ae':f;g.stroke()}}
+else if(s==='💶'||s==='💸'){g.rotate(-.25);box(-15,-9,30,18,2,'#6cdc99');txt('€',0,1,15)}
+else path('M0 13 Q-23 -3 -11 -11 Q-4 -14 0 -6 Q6 -15 12 -10 Q22 -3 0 13','#fe4157')
+g.restore();return}
+g.textAlign='center';g.textBaseline='middle';g.font='bold '+z+'px DejaVu Sans,Arial,sans-serif';g.fillStyle=f;g.fillText(s,x,y,w)}
+function L(a,b){return ru?b:a}
+function wishes(ru){
+let lines=ru?[['Пусть деньги','липнут к тебе!','Особенно крупные.'],['Пусть от любви','сносит крышу!','Аренду тогда делите на двоих.'],['Шлю тебе снег','из России!','Если пришла вода — виновато солнце.']]:[['¡Que se te pegue','el dinero!','Sobre todo los billetes grandes.'],['¡Que el amor','te quite el sueño!','Y te pague medio alquiler.'],['¡Te mando nieve','desde Rusia!','Si llega agua, ha sido el sol.']]
+lines.push(...(ru?[
+['Здоровья на все 100!','И сил на всё.','Даже в понедельник утром.'],
+['Пусть девушки','пишут первыми!','А телефон выдержит.'],
+['Побед во всём!','Даже в споре','с навигатором.'],
+['Пусть все знают','твоё имя!','Даже бариста с маркером.']]:
+[['¡Salud de hierro!','Y energía de sobra.','Incluso el lunes a las siete.'],
+['¡Que te sobren','admiradoras!','¡Y que te aguante la batería!'],
+['¡A por nuevas cumbres!','Y si se adelanta una cabra,','¡la próxima es tuya!'],
+['¡Que todos recuerden','tu nombre!','Aunque el perro se robe la foto.']]))
+lines.push(...(ru?[
+['Попадай с центра','даже с закрытыми!','В 27 пора бросать на 3 очка.'],
+['Думай на три хода','вперёд!','Особенно до слов «я угощаю».'],
+['Пусть твоё добро','вернётся к тебе!','Обнимашками. С процентами.'],
+['Дари от души,','без счёта!','Даже последний кусок пиццы.']]:
+[['¡Que metas triples','desde tu casa!','A los 27, el sofá también es cancha.'],
+['¡Ve siempre tres','jugadas por delante!','Sobre todo antes de decir «invito yo».'],
+['¡Que vuelva a ti','todo el bien que haces!','En abrazos. Y con intereses.'],
+['¡Que sigas dando','sin esperar nada!','Hasta el último trozo de pizza.']]))
+return lines}
+const esWishes=wishes(false),ruWishes=wishes(true)
+function draw(t){
+let a=k>=0,v=a?-1:story?[0,1,3,4,5,6,7,8,9,10,2][Math.floor(t/1.5)%11]:-1,u=a?t:t%1.5
+g.fillStyle=yellow;g.fillRect(0,0,360,640)
+for(let i=0;i<20;i++){g.save();g.translate(180,248);g.rotate(i*Math.PI/10+t*.045);g.fillStyle='#98dcff';g.beginPath();g.moveTo(0,0);g.lineTo(600,0);g.lineTo(600,78);g.fill();g.restore()}
+for(let i=0;i<48;i++){g.save();g.translate((i*137+15)%360,(i*73+65*t)%650);g.rotate(i+t);txt("❄",0,0,18,"white");g.restore()}
+let labels=ru?['Богатства','Любви','Снега из России','Здоровья','Внимания девушек','Успехов','Признания']:['Riqueza','Amor','Nieve rusa','Salud','Que ligues','Éxito','Fama']
+labels.push(...(ru?['Баскетбола','Мудрости','Доброты','Бескорыстия']:['Baloncesto','Ajedrez','Bondad','Generosidad']))
+const lines=ru?ruWishes:esWishes
+box(28,31,176,30,15,ink);txt(story?L('HOY CUMPLO 27','МНЕ СЕГОДНЯ 27'):L('RUSIA → ISLA DE COCHE','ФИЕСТА  •  № 27'),116,47,14,milk,163)
+if(!story&&location.search!=='?render'){box(262,31,68,30,15,milk);txt(ru?'ES ↗':'RU ↗',296,47,14)}
+txt(a?L('¡FELICES 27, ALAN!','АЛАН, С 27-ЛЕТИЕМ!'):story?L('¡FELICES 27, ALAN!','ХОЧУ…'):L('¡FELICES 27, ALAN!','АЛАН, С 27-ЛЕТИЕМ!'),180,103,42)
+g.save();if(!a){g.translate(180,196);g.scale(.68,.68);g.translate(-180,-241)}let j=sin(t*5);g.save();g.translate(180,241+3*j);g.rotate(.06*sin(t*3))
+let radius=98+3*cos(t*3)
+oval(0,0,radius+6,radius+6,milk)
+g.save();g.beginPath();g.arc(0,0,radius,0,7);g.clip();g.drawImage(photo,-radius,-radius*1.19,2*radius,2.38*radius);g.restore()
+let drop=Math.min(1,u*1.6)
+g.globalAlpha=v<0?1:drop;if(v===2||v<0){
+g.save();g.rotate(.12);g.translate(0,v<0?0:-40*(1-drop))
+box(-76,-100,152,46,21,"#da3952")
+for(let h of [-85,65])box(h,-75,20,84,9,milk)
+box(-76,-86,152,37,16,milk);txt("❄",0,-67,26,"#316fbb");g.restore()
+ }else if(v===7){
+let p=u%1.5/1.5
+path('M82 2 L98 49 L123 49 L139 2 M86 4 L122 48 M138 4 L98 48',milk)
+let bx=-113+274*p,by=50-440*p+474*p*p
+g.save();g.translate(bx,by);g.rotate(9*p);oval(0,0,24,24,'#ff7724');path('M-24 0 H24 M0 -24 V24 M-17 -17 Q0 0 -17 17 M17 -17 Q0 0 17 17');g.restore()
+box(78,0,65,7,3,'#ff5623');if(p>.78)txt('+3',112,-34,30)
+}else if(v===8){
+for(let i=0;i<12;i++)box(-78+i%4*39,22+Math.floor(i/4)*34,39,34,0,(i+Math.floor(i/4))%2?mint:milk)
+let f=Math.min(1,(u%3)*.95);txt('♞',-59+78*f,105-f*34-38*sin(f*Math.PI),37);txt('♚',-59,39,33);if(f===1){box(-62,-97,124,29,10,ink);txt(L('¡JAQUE!','ШАХ!'),0,-82,19,milk)}
+}else if(v===9){
+for(let i=0;i<7;i++){let f=(u*.5+i/7)%1;txt('❤️',135*sin(f*6.28),100*cos(f*6.28),20+23*f)}
+txt('❤️',0,79,46+11*j)
+}else if(v===10){
+g.save();g.translate(0,60);g.rotate(1.57)
+for(let i=0;i<6;i++){g.rotate(Math.PI/3);g.save();if(!i)g.translate(0,-45*(1-cos(2*u)));path('M0 0 L-25 -44 Q0 -58 25 -44 Z','#ffdb62');oval(1,-31,7,7,'#ee4533');g.restore()}g.restore()
+}else if(v===3){
+g.save();g.rotate(.13);box(-78,-54,156,23,10,'#ff3852');txt('100%',0,-41,18,milk);g.restore()
+let yy=72-11*j;box(-104,yy,208,7,3,milk)
+for(let h of [-108,86])box(h,yy-24,22,55,6,ink)
+}else if(v===4){
+for(let h of [-1,1]){g.save();g.translate(h*(86+10*j),h*58);g.rotate(h*.2);box(-57,-18,114,36,13,milk);txt(h<0?'Lucía: ¡Hola!':'Ana: ¿Café?',0,1,15);g.restore()}
+box(-55,65,110,30,14,'#ef3457');txt('+'+Math.floor(27+u*42),0,81,19,milk)
+}else if(v===5){
+g.save();g.translate(66,97-65*Math.min(1,u*.6)+4*j);oval(-25,-5,16,18,'#ffbd22');oval(25,-5,16,18,'#ffbd22');box(-5,8,10,35,4,'#ffba13');path('M-30 -23 L30 -23 Q28 19 0 22 Q-28 19 -30 -23','#ffda36');box(-22,36,44,10,4,ink);txt('1',0,-1,27);g.restore()
+}else if(v===6){
+box(-99,-100,198,196,3,null);box(-100,57,200,39,2,'#ea2f45');txt('ALAN  ★  Nº 1',0,77,23,milk)
+if(sin(u*10)>.87)box(-102,-101,204,201,1,'#ffffffaa',false)
+}else if(v===1){
+g.save();g.rotate(.14);g.translate(-6,-14-40*(1-drop));path("M-76 0 L76 0")
+for(let h of [-34,34])txt("❤️",h,0,57+5*j)
+g.restore()
+}else{
+g.save();g.translate(0,-35*(1-drop));g.rotate(.14);path("M-58 -55 L-75 -96 L-32 -78 L0 -112 L32 -78 L75 -96 L58 -55 Z","#ffcc31");txt("€",0,-77,26);g.restore()
+}
+g.restore()
+if(v>=0&&v<7){for(let i=0;i<9;i++){let p=(u*.6+i*.117)%1;let X=v===0?180+(i%2?1:-1)*(94+48*sin(i*5+p*3)**2):v===1?180+(i%2?1:-1)*(91+50*sin(i*5+p*4)**2):180+(i%2?1:-1)*(82+66*sin(i*7+p*3)**2),Y=v===0?130+p*205:v===1?335-p*195:130+p*210;txt(['💶','❤️','❄️','+','❤️','★','✦'][v],X,Y,22+12*p,[ink,ink,ink,'#149764',ink,'#e69200','white'][v])}}
+g.restore();if(!a){
+txt(story?L('Responde con un número','Ответь цифрой на статус'):L('¿Qué le deseas a Alan?','Что пожелаешь Алану?'),180,286,21)
+labels.forEach((l,i)=>{let n=[0,1,10,2,3,4,5,6,7,8,9][i],y=305+47*Math.floor(n/2),x=20+n%2*163,w=i===2?320:157
+box(x,y+3,w,41,20,ink);box(x,y,w,41,20,v===i?yellow:[mint,pink,milk,milk,pink,yellow,mint,yellow,milk,pink,mint][i]);txt(story?n+1:['€','❤️','❄','+','♥','★','✦','●','♞','♥','✦'][i],x+22,y+22,18);txt(l,x+w/2+14,y+22,17, w===320?ink:ink,w-49)
+let el=buttons[i+1];el.style.cssText='top:'+y/6.4+'%;left:'+x/3.6+'%;width:'+w/3.6+'%;height:6.5%'})
+txt(story?'¡Y te mando tu vídeo!':L('11 historias · Elige una','11 историй · Выбери свою'),180,605,16)
+}else{
+let r=lines[k];txt(r[0],180,372,30);txt(r[1],180,408,30);if(t>2)txt(r[2],180,449,18)
+if(t>3&&location.search!=="?render"){box(30,467,300,47,23,mint);txt(recipient?L('Enviar a Alan por WhatsApp','Алану в WhatsApp'):L('Enviar por WhatsApp','Отправить в WhatsApp'),180,492,19);box(30,524,300,47,23,milk);txt(L('Elegir otro deseo','Выбрать ещё'),180,549,19)}
+else if(location.search==="?render"){txt(L("¡Un abrazo enorme!","Обнимаю!"),180,535,24)}else box(40,485,280*t/3+1,6,3,ink,false)}
+buttons.forEach((b,i)=>{b.hidden=i>0&&a&&((i!==2&&i!==3)||t<=3);if(a&&(i===2||i===3))b.style.cssText='top:'+(i===2?73:82)+'%';b.ariaLabel=i===0?(ru?'Español':'Русский'):!a?labels[i-1]:i===2?(recipient?'WhatsApp · Alan':'WhatsApp'):L('Volver','Назад')})
+}
+buttons.forEach((b,i)=>b.onclick=()=>{if(!i)ru=!ru;else if(k<0){k=i-1;playFilm();start=performance.now()}else if(i===3){k=-1;if(/^#(?:[0-9]|10)[01]$/.test(location.hash)) history.replaceState(null,"",location.pathname)}else if(i===2){let msg='¡Felices 27, Alan! 🎂 '+esWishes[k].join(' ');window.open('https://wa.me/'+recipient+'?text='+encodeURIComponent(msg+(location.protocol==='https:'?'\n\n'+location.href.split('#')[0]+'#'+k+'0':'')),'_blank')}})
+if(/^#(?:[0-9]|10)[01]$/.test(location.hash)){k=+location.hash.slice(1,-1);ru=!!+location.hash.slice(-1)}
+
+const titles=['Dinero','Amor','Nieve','Salud','Ligar','Exito','Fama','Basket','Ajedrez','Bondad','Generosidad']
+const film=document.querySelector('video'),closeFilm=document.getElementById('close'),again=document.getElementById('again'),dl=document.getElementById('dl')
+function url(){return titles[k]+'.mp4?v=8'}
+function playFilm(manual=true){
+ film.poster=titles[k]+'.jpg';film.src=url();film.hidden=false;closeFilm.hidden=false;again.hidden=true;dl.hidden=true
+ buttons.forEach(b=>b.hidden=true)
+ if(manual)film.play().catch(()=>{})
+ else film.load()
+}
+function finish(){film.pause();film.hidden=true;closeFilm.hidden=true;start=performance.now()-4500}
+film.onended=finish;closeFilm.onclick=finish;again.onclick=()=>playFilm()
+film.onerror=()=>{finish();again.textContent='↻ Reintentar'}
+if(k>=0)playFilm(false)
+function loop(n){
+ if(!film.hidden){requestAnimationFrame(loop);return}
+ dl.hidden=again.hidden=k<0
+ if(k>=0){
+ dl.href=url();dl.download=titles[k]+'.mp4';dl.innerText=L('Descargar vídeo ↓','Скачать ролик ↓')
+ again.textContent=L('▶ Ver de nuevo','▶ Ещё раз')}
+ draw((n-start)/1000);requestAnimationFrame(loop)
+}
+let photo=new Image();photo.onload=()=>requestAnimationFrame(loop);photo.src="portrait.jpg"
+</script></body></html>
